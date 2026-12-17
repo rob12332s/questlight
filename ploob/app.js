@@ -450,5 +450,5 @@ const canDo = () => `Plenty. Type or talk as you would to a friend.\n\n- **Sort 
 function abilities() { say(canDo(), { mood: 'proud', chips: [[EX, () => tell(EX), 1], ['Challenge him to a duel', () => Games.open('duel')]] }); }
 const lift = () => { $('veil').style.opacity = 0; setTimeout(() => $('veil').remove(), 900); };
 if (P && introOn) { document.body.classList.add('intro'); lift(); const go = () => { if (!document.body.classList.contains('intro')) return; document.body.classList.remove('intro'); greet(); }; setTimeout(go, 3300); addEventListener('pointerdown', () => { P.skipIntro(); go(); }, { once: true }); addEventListener('keydown', () => { P.skipIntro(); go(); }, { once: true }); } else { lift(); greet(); }
-if (!P) $('c').hidden = true;
+if (!P) { $('c').hidden = true; document.body.classList.add('no3d'); }
 })();
